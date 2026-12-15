@@ -1,3 +1,4 @@
+import os
 import time
 
 import psycopg
@@ -7,7 +8,7 @@ from google.transit import gtfs_realtime_pb2
 REGION = "CA558DDC-D7F2-4B48-9CAC-DEEA1134F820"
 TRIP_UPDATES_URL = f"https://uclabruinbus.tripshot.com/v1/gtfs/realtime/tripUpdate/{REGION}"
 VEHICLES_URL = f"https://uclabruinbus.tripshot.com/v1/gtfs/realtime/vehiclePosition/{REGION}"
-DATABASE_URL = "postgresql://bus:bus@localhost:5436/bus"
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://bus:bus@localhost:5436/bus")
 
 def get_feed(url):
     response = requests.get(url, timeout=10)

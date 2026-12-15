@@ -12,5 +12,13 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
 
+  poller:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://bus:bus@db:5432/bus
+    depends_on:
+      - db
+
 volumes:
   pgdata:
